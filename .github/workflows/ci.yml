@@ -1,0 +1,25 @@
+name: CI
+
+# README 「로컬 실행 및 검증 방법」의 엔진 검증: JS 문법 검사 + 엔진 단위 시험 + 15문항 데이터 무결성.
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 엔진 검증
+        run: python scripts/02_verify_quiz_engine.py
